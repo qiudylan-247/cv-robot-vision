@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Workflow Board</title>
+    <meta
+      name="description"
+      content="A static AI and agent workflow board demo for planning, execution, review, and delivery."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AI WORKFLOW DEMO</p>
+          <h1>AI 工作流看板</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="resetBoard" class="button button-secondary" type="button">重置示例</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="overview" aria-label="Workflow overview">
+          <div class="summary-copy">
+            <h2>从需求到交付的<br>Agent 协作流程</h2>
+            <p>
+              这个静态 Demo 展示 AI 项目如何完成需求分析、任务拆解、执行、复核和归档。
+            </p>
+          </div>
+          <div class="metrics" aria-label="Project metrics">
+            <div class="metric">
+              <span class="metric-value" id="metricTotal">0</span>
+              <span class="metric-label">任务总数</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value" id="metricDone">0</span>
+              <span class="metric-label">已归档</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value" id="metricReview">0</span>
+              <span class="metric-label">待复核</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="board-layout" aria-label="AI workflow board">
+          <div class="board" id="board" aria-live="polite"></div>
+
+          <aside class="inspector" aria-label="Selected task details">
+            <div class="inspector-header">
+              <p class="eyebrow">SELECTED TASK</p>
+              <h2 id="detailTitle">选择一个任务</h2>
+            </div>
+            <p id="detailDescription" class="detail-description">
+              点击看板中的任务，可以查看目标、负责人、产出和人工复核备注。
+            </p>
+
+            <dl class="detail-list">
+              <div>
+                <dt>阶段</dt>
+                <dd id="detailStage">-</dd>
+              </div>
+              <div>
+                <dt>负责人</dt>
+                <dd id="detailOwner">-</dd>
+              </div>
+              <div>
+                <dt>预期产出</dt>
+                <dd id="detailOutput">-</dd>
+              </div>
+            </dl>
+
+            <label class="note-field" for="reviewNote">
+              <span>复核备注</span>
+              <textarea
+                id="reviewNote"
+                rows="5"
+                placeholder="记录人工判断、风险、下一步动作。"
+                disabled
+              ></textarea>
+            </label>
+
+            <div class="inspector-actions">
+              <button id="advanceTask" class="button" type="button" disabled>推进到下一阶段</button>
+              <button id="saveNote" class="button button-secondary" type="button" disabled>保存备注</button>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
